@@ -1,0 +1,57 @@
+{
+  "name": "dsh-glossary-toolbox",
+  "version": "0.1.0",
+  "author": "ChongYu (https://github.com/ChongYuGit)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ChongYuGit/dsh-glossary-toolbox.git"
+  },
+  "homepage": "https://github.com/ChongYuGit/dsh-glossary-toolbox#readme",
+  "bugs": {
+    "url": "https://github.com/ChongYuGit/dsh-glossary-toolbox/issues"
+  },
+  "description": "DeepSeek Harness 插件：输入框旁的「术语工具箱 Glossary Toolkit」，612 条术语分 8 个领域 / 53 个分组，支持全拼与首字母拼音搜索、命中高亮、收藏与隐藏、导入自己的术语与 Ctrl+Shift+G 快捷键；悬停看简介、别名与深链，点击把词插入输入框或复制到剪贴板。",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "README.md",
+    "example.png",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "external": [
+        "react-dom"
+      ]
+    }
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "smoke": "node tests/smoke.mjs",
+    "prepublishOnly": "node scripts/build.mjs && node tests/smoke.mjs"
+  },
+  "engines": {
+    "dsh": ">=0.2.2-rc.5 <0.3.0"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "glossary",
+    "terminology",
+    "prompt",
+    "toolbox"
+  ],
+  "license": "MIT"
+}

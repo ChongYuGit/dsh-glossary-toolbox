@@ -1,0 +1,9 @@
+# dsh-glossary-toolbox bundle patch：纯前端插件。
+#
+# 宿主半（exports "."）：什么都不注册，只保证包是一个合法的 cordis 插件行。
+# 浏览器半（exports "./client"，由 package.json 的 dsh.client 声明）：
+#   在 conversation.input.left 注册「术语」按钮，面板 portal 到 document.body。
+- insert:
+    - id: glossary-toolbox
+      name: dsh-glossary-toolbox
+      config: {}
